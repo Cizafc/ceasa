@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Perfume Boutique</title>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, gold 0%, gold 100%);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(60, 30, 90, 0.12);
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: gold;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #444;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .info-block {
+            flex: 1 1 220px;
+            margin: 10px;
+            background: #f7f7fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .info-block i {
+            font-size: 2em;
+            color: gold;
+            margin-bottom: 10px;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: gold;
+            font-weight: 600;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #d1c4e9;
+            border-radius: 8px;
+            font-size: 1em;
+            background: #f9f6fc;
+        }
+        button {
+            background: linear-gradient(90deg, gold 0%, black 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, black 0%, gold 100%);
+        }
+        @media (max-width: 700px) {
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Maris Scent</h1>
+        <div class="subtitle">We'd love to help you find your signature scent or answer any questions!</div>
+        <div class="contact-info">
+            <div class="info-block">
+                <i class="fas fa-map-marker-alt"></i>
+                <div><strong>Address</strong></div>
+                <div>John onyejebu str, Greenfield Estate, Ago palace, oshodi/Lagos.</div>
+            </div>
+            <div class="info-block">
+                <i class="fas fa-phone"></i>
+                <div><strong>Phone</strong></div>
+                <div>07081519973</div>
+            </div>
+            <div class="info-block">
+                <i class="fas fa-envelope"></i>
+                <div><strong>Email</strong></div>
+                <div>stellamarisugbeda@gmail.com</div>
+            </div>
+        </div>
+        <form>
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required placeholder="Enter your name">
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" required placeholder="Enter your email">
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required placeholder="Subject">
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Type your message here"></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</body>
+</html>

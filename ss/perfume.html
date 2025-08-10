@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stunning WooCommerce Product Session</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: #f7f7fa;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .product-session {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(60,60,90,0.12);
+        }
+        .product-session h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 32px;
+            color: gold;
+            letter-spacing: 1px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(60,60,90,0.08);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 18px 14px 22px 14px;
+        }
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 32px rgba(60,60,90,0.18);
+        }
+        .product-image {
+            width: 100%;
+            max-width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            background: #f0f0f0;
+        }
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .product-desc {
+            font-size: 0.98rem;
+            color: #666;
+            margin-bottom: 12px;
+            text-align: center;
+            min-height: 48px;
+        }
+        .product-price {
+            font-size: 1.1rem;
+            color: #dacb03;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .add-to-cart-btn {
+            background: linear-gradient(90deg, gold 60%, #494d29 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 8px rgba(30,215,96,0.08);
+        }
+        .add-to-cart-btn:hover {
+            background: linear-gradient(90deg, black 60%, gold 100%);
+        }
+        @media (max-width: 700px) {
+            .product-session {
+                padding: 8px;
+            }
+            .products-grid {
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="product-session">
+        <h2>Featured Products</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+    <script>
+        // Sample WooCommerce-like product data
+        const products = [
+            {
+                title: "Signature Scent Perfume",
+                desc: "Experience long lasting perfumes for up to 72hrs.",
+                price: "#899.99",
+                image: "kaly.jpg"
+            },
+            {
+                title: "Sauvage Perfume",
+                desc: "Track your health and notifications with a sleek, waterproof design.",
+                price: "#129.00",
+                image: "sauvage pef.jpeg"
+            },
+            {
+                title: "chocolate Perfume",
+                desc: "Portable long lasting perfume with a great fragrance.",
+                price: "#599.50",
+                image: "oil pef.jpeg"
+            },
+            {
+                title: "mako Perfume",
+                desc: "Capture adventures oil perfumes with a long lasting fragrance.",
+                price: "#199.99",
+                image: "mako.jpg"
+            },
+            {
+                title: "Nebs perfume",
+                desc: "Stay comfortable with laxis perfume.",
+                price: "#249.00",
+                image: "nebs.jpg"
+            },
+            {
+                title: "Sam gold Perfume",
+                desc: "Track your health and notifications with a sleek, waterproof design.",
+                price: "#774.99",
+                image: "sam gold.jpg"
+            },
+            {
+                title: "Storm Perfumes",
+                desc: "Lightweight, water-resistant, and fits up to 15” perfume. Perfect for daily use.",
+                price: "#654.95",
+                image: "stor.jpg"
+            }
+        ];
+
+        // Render products
+        const grid = document.getElementById('productsGrid');
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img class="product-image" src="${product.image}" alt="${product.title}">
+                <div class="product-title">${product.title}</div>
+                <div class="product-desc">${product.desc}</div>
+                <div class="product-price">${product.price}</div>
+                <button class="add-to-cart-btn">Add to Cart</button>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Add to Cart button interaction (demo)
+        grid.addEventListener('click', function(e) {
+            if (e.target.classList.contains('add-to-cart-btn')) {
+                e.target.textContent = "Added!";
+                e.target.disabled = true;
+                setTimeout(() => {
+                    e.target.textContent = "Add to Cart";
+                    e.target.disabled = false;
+                }, 1200);
+            }
+        });
+    </script>
+</body>
+</html>
